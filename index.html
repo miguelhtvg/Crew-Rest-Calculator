@@ -79,10 +79,11 @@ li.x .d{font-weight:500;font-size:13px}
 .pf.add{border-style:dashed;color:var(--mute);font-weight:600;text-align:center;background:transparent}
 .edit{display:block;margin:4px 0 0 4px;font:inherit;font-size:13px;font-weight:500;color:var(--mute);background:none;border:0;min-height:32px;padding:0 6px;cursor:pointer}
 .edit::before{content:"✎ "}
-footer{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;color:var(--mute);padding:18px 0 6px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;font-size:12px;color:var(--mute);padding:18px 0 6px}
 footer img{width:18px;height:18px;border-radius:5px;opacity:.8}
 footer b{color:var(--ink);font-weight:600}
 footer .gh{color:inherit;text-decoration:none;display:inline-block;padding:6px 2px;margin:-6px 0}footer .gh:hover{color:var(--sun)}
+footer span{white-space:nowrap}footer .ver{flex-basis:100%;text-align:center;opacity:.8}footer .ghi{color:var(--mute);display:flex;padding:8px;margin:-8px}footer .ghi svg{width:18px;height:18px}footer .ghi:hover{color:var(--ink)}
 footer i{width:3px;height:3px;border-radius:50%;background:var(--mute);opacity:.6}
 dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-radius:24px;padding:22px;background:#11182c;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(3,6,14,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -188,7 +189,7 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
  </details>
 </section>
 
-<footer><img src="icons/icon-192.png" alt=""><span><a class="gh" href="https://github.com/miguelhtvg/Crew-Rest-Calculator" target="_blank" rel="noopener" aria-label="Código en GitHub" title="Código en GitHub">©</a> 2026 <b>Miguel H. T.</b></span><i></i><span>Crew Rest Calculator v1.0</span></footer>
+<footer><img src="icons/icon-192.png" alt=""><span><a class="gh" href="https://github.com/miguelhtvg/Crew-Rest-Calculator" target="_blank" rel="noopener" aria-label="Código en GitHub" title="Código en GitHub">©</a> 2026 <b>Miguel H. T.</b></span><i></i><a class="ghi" href="https://github.com/miguelhtvg/Crew-Rest-Calculator" target="_blank" rel="noopener" aria-label="Código en GitHub" title="Código en GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><span class="ver">Crew Rest Calculator v1.0</span></footer>
 </main>
 <dialog id="dlg" aria-labelledby="dt">
  <form id="ed">
