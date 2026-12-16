@@ -321,8 +321,8 @@ function renderMine(r){
  lastR=r;try{renderSun()}catch(_){}
  if(s.me>3)s.me=1;if(!(s.blk>=1&&s.blk<=2))s.blk=1;
  const four=s.n===4,cur=four?s.blk:s.me;
- $("melbl").textContent=four?"Mi bloque de descanso":"Soy el tripulante";
- $("me").innerHTML=Array.from({length:four?2:3},(_,i)=>`<button type="button" data-m="${i+1}" aria-pressed="${cur===i+1}">${i+1}</button>`).join("");
+ $("melbl").textContent=four?"Mi turno de descanso":"Soy el tripulante";
+ $("me").innerHTML=Array.from({length:four?2:3},(_,i)=>`<button type="button" data-m="${i+1}" aria-pressed="${cur===i+1}">${four?(i+1)+"º":i+1}</button>`).join("");
  $("mine").hidden=!!r.err;
  if(r.err)return;
  const k=four?s.blk-1:s.me-1,t=r.turns[k];
