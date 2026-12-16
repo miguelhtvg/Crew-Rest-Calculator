@@ -412,7 +412,8 @@ function renderSun(){
  <div class="chart"><svg id="sunsvg" role="img" aria-label="Altura del sol durante el vuelo"></svg></div>
  <ol class="evs">${ev.map(x=>`<li class="x"><span class="ico">${x.up?"☀":"☾"}</span><span class="t">${x.up?"Amanecer":"Anochecer"} ${hh(Math.round(x.m))} Z</span><span class="d">${x.p}</span></li>`).join("")}
  <li class="x"><span class="ico">▲</span><span class="t">Sol más alto ${hh(Math.round(r.a+hi.m))} Z</span><span class="d">${hi.e.toFixed(1)}°</span></li></ol>
- <ol class="evs">${blocks}</ol>`;
+ <ol class="evs">${blocks}</ol>
+ <p class="note">Cálculo aproximado: ruta ortodrómica, velocidad constante y nivel de crucero FL370.</p>`;
  drawSun();
 }
 function drawSun(){
