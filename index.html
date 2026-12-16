@@ -350,10 +350,12 @@ let SUN=null;
 function renderSun(){
  const box=$("sun"),r=lastR;$("speek").textContent="";SUN=null;
  if(!r||r.err){box.innerHTML="";return}
- if(!APT){box.innerHTML=`<p class="note">${aptErr?"No se pudo cargar la lista de aeropuertos.":"Cargando aeropuertos…"}</p>`;aptLoad();return}
- if(!s.org||!s.dst){box.innerHTML=`<p class="note">Escribe el código IATA o ICAO de origen y destino.</p>`;return}
+ const sbar=`<div class="sbarw"><div class="bar sbar" aria-hidden="true">${lastBar}</div><div class="ends"><span>${hh(r.a)} Z</span><span>${hh(r.b)} Z</span></div></div>`;
+ const only=msg=>{box.innerHTML=`<p class="note">${msg}</p>`+sbar};
+ if(!s.org||!s.dst)return only("Escribe el código IATA o ICAO de origen y destino.");
+ if(!APT){aptLoad();return only(aptErr?"No se pudo cargar la lista de aeropuertos.":"Cargando aeropuertos…")}
  const o=APT.get(s.org),d=APT.get(s.dst);
- if(!o||!d){box.innerHTML=`<p class="note">No encuentro ${!o?esc(s.org):esc(s.dst)} en la lista de aeropuertos.</p>`;return}
+ if(!o||!d)return only(`No encuentro ${!o?esc(s.org):esc(s.dst)} en la lista de aeropuertos.`);
  const fd=/^\d{4}-\d{2}-\d{2}$/.test(s.fdate)?s.fdate:new Date().toISOString().slice(0,10);
  const [Y,M,D]=fd.split("-").map(Number),t0=Date.UTC(Y,M-1,D)+r.a*60000,F=r.flight;
  const P=prof()||{aft:20,bef:30},clb=Math.max(10,P.aft),des=Math.max(10,P.bef),fl=Math.max(0,s.fl||0)*100;
@@ -372,7 +374,7 @@ function renderSun(){
  const blocks=r.turns.map((t,k)=>{const n=nightOf(t.from,t.to);return`<li class="x"><span class="dot c${k}"></span><span class="t">${esc(who(k))}</span><span class="d">${n>.99?"☾ De noche":n<.01?"☀ De día":"☾ "+Math.round(n*100)+"% de noche"}</span></li>`}).join("");
  box.innerHTML=`<p class="route"><b>${esc(o[0])}</b> ${esc(o[4])} → <b>${esc(d[0])}</b> ${esc(d[4])}</p>
  <div class="chart"><svg id="sunsvg" role="img" aria-label="Altura del sol durante el vuelo"></svg></div>
- <div class="sbarw"><div class="bar sbar" aria-hidden="true">${lastBar}</div><div class="ends"><span>${hh(r.a)} Z</span><span>${hh(r.b)} Z</span></div></div>
+ ${sbar}
  <ol class="evs">${ev.map(x=>`<li class="x"><span class="ico">${x.up?"☀":"☾"}</span><span class="t">${x.up?"Amanecer":"Anochecer"} ${hh(Math.round(x.m))} Z</span><span class="d">${x.p}</span></li>`).join("")}
  <li class="x"><span class="ico">▲</span><span class="t">Sol más alto ${hh(Math.round(r.a+hi.m))} Z</span><span class="d">${hi.e.toFixed(1)}°</span></li></ol>
  <ol class="evs">${blocks}</ol>
