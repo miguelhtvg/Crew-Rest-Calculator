@@ -28,7 +28,7 @@ Introduces la hora de despegue y de aterrizaje en Z (UTC) y el número de tripul
 
 ## Mi alarma
 
-Eliges qué tripulante eres y cuántos minutos antes quieres despertarte. La app te muestra la hora a la que tienes que poner la alarma, en la hora local de tu teléfono y también en Z.
+Eliges qué tripulante eres y cuántos minutos antes quieres despertarte. La app te muestra la hora a la que tienes que poner la alarma, en la hora local del dispositivo y también en Z.
 
 ## Posición del sol durante el vuelo
 
@@ -49,7 +49,7 @@ Una vez instalada se abre a pantalla completa como cualquier app y **funciona si
 
 ## Privacidad
 
-No hay cuentas ni servidores. Todo se calcula en el propio teléfono y los perfiles y ajustes se guardan solo en tu dispositivo.
+No hay cuentas ni servidores. Todo se calcula en el propio dispositivo y los perfiles y ajustes se guardan solo en tu dispositivo.
 
 ## Estructura
 

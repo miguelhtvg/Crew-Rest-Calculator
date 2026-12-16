@@ -303,8 +303,8 @@ function renderMine(r){
  const dd=Math.round((dk(at)-dk(n0))/DAY);
  const day=dd===0?"hoy":dd===1?"mañana":dd===-1?"ayer":at.toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"});
  $("peek").textContent=loc+(dd===0?"":dd===1?" (mañana)":"");
- $("alarm").innerHTML=`<div class="al"><div><b class="lt">${loc}</b><span class="cap">${day}, hora del móvil${tz?" ("+esc(tz)+")":""}</span></div><div class="zz">${hm(((az%1440)+1440)%1440)} Z</div></div>
- <p class="note">Pon esta hora en la alarma de tu móvil: ya está en la hora de tu teléfono.</p>`;
+ $("alarm").innerHTML=`<div class="al"><div><b class="lt">${loc}</b><span class="cap">${day}, hora del dispositivo${tz?" ("+esc(tz)+")":""}</span></div><div class="zz">${hm(((az%1440)+1440)%1440)} Z</div></div>
+ <p class="note">Hora local de este dispositivo, lista para programar la alarma.</p>`;
 }
 setInterval(()=>{if(lastR&&!document.hidden)renderMine(lastR)},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&lastR)renderMine(lastR)});
