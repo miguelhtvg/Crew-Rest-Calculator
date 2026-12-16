@@ -108,6 +108,7 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .wki{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px}.wki input{width:68px;min-height:44px;padding:6px;text-align:center;font-size:18px;border-radius:12px}
 .al{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,196,61,.18),rgba(255,196,61,.05));border:1px solid rgba(255,196,61,.45)}
 .al .cap{display:block;font-size:12px;color:var(--mute)}
+.al.tm{margin-top:8px;background:linear-gradient(135deg,rgba(122,167,255,.16),rgba(122,167,255,.04));border-color:rgba(122,167,255,.4)}.al.tm .lt{color:#cfdcff}
 .lt{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--sun)}
 .zz{font-size:15px;font-weight:700;color:var(--ink);background:rgba(0,0,0,.3);border-radius:10px;padding:5px 9px;white-space:nowrap}
 .mine .note{margin:8px 2px 14px}
@@ -303,9 +304,11 @@ function renderMine(r){
  const dk=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();
  const dd=Math.round((dk(at)-dk(n0))/DAY);
  const day=dd===0?"hoy":dd===1?"mañana":dd===-1?"ayer":at.toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"});
- $("peek").textContent=loc+(dd===0?"":dd===1?" (mañana)":"");
- $("alarm").innerHTML=`<div class="al"><div><b class="lt">${loc}</b><span class="cap">${day}, hora del dispositivo${tz?" ("+esc(tz)+")":""}</span></div><div class="zz">${hm(((az%1440)+1440)%1440)} Z</div></div>
- <p class="note">Hora local de este dispositivo, lista para programar la alarma.</p>`;
+ const left=Math.ceil((at-now)/60000);
+ $("peek").textContent=left>0?`${loc} · ⏱ ${dur(left)}`:loc+(dd===0?"":dd===1?" (mañana)":"");
+ $("alarm").innerHTML=`<div class="al"><div><span class="cap">Alarma</span><b class="lt">${loc}</b><span class="cap">${day}, hora del dispositivo${tz?" ("+esc(tz)+")":""}</span></div><div class="zz">${hm(((az%1440)+1440)%1440)} Z</div></div>
+ <div class="al tm"><div><span class="cap">Temporizador</span><b class="lt">${left>0?dur(left):"—"}</b><span class="cap">${left>0?"desde ahora":"La hora de despertar ya ha pasado"}</span></div><div class="zz">⏱</div></div>
+ <p class="note">La alarma sigue la hora local del dispositivo y puede desplazarse si este cambia de zona horaria durante el vuelo. El temporizador mide tiempo real y no se ve afectado.</p>`;
 }
 setInterval(()=>{if(lastR&&!document.hidden)renderMine(lastR)},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&lastR)renderMine(lastR)});
