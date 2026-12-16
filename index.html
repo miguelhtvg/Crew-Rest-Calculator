@@ -39,7 +39,11 @@ input[type=time]{font-size:20px;padding:10px 10px;-webkit-appearance:none;appear
 input[type=time]::-webkit-calendar-picker-indicator{filter:invert(.7)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:4px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:16px}
 .seg button{font:inherit;font-size:16px;font-weight:600;min-height:46px;border-radius:12px;border:0;background:transparent;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
-.seg button[aria-pressed=true]{background:var(--ink);color:#0a0f1f;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.seg{position:relative}
+.seg::before{content:"";position:absolute;top:4px;left:4px;width:calc(50% - 6px);height:calc(100% - 8px);border-radius:12px;background:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.25,.8,.25,1)}
+.seg:has(button:nth-child(2)[aria-pressed=true])::before{transform:translateX(calc(100% + 4px))}
+.seg button{position:relative;z-index:1}
+.seg button[aria-pressed=true]{color:#0a0f1f}
 .lbl{margin-top:18px}
 .sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0 4px}
 .sum div{background:var(--panel2);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--mute)}
