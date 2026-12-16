@@ -261,9 +261,8 @@ function render(){
  renderProfs();
  const P=prof()||{aft:0,hnd:0,bef:0};
  const r=calc(),o=$("out");
- renderMine(r);
  lastBar="";
- if(r.err){o.innerHTML=`<h2>Resultado</h2><div class="err">${esc(r.err)}</div>`+(r.flight?`<p class="note">Tiempo de vuelo: ${dur(r.flight)}</p>`:"");return}
+ if(r.err){renderMine(r);o.innerHTML=`<h2>Resultado</h2><div class="err">${esc(r.err)}</div>`+(r.flight?`<p class="note">Tiempo de vuelo: ${dur(r.flight)}</p>`:"");return}
  const pct=m=>(m/r.flight*100);
  const seg=[[P.aft,"b",""]];
  r.turns.forEach((x,k)=>{seg.push([r.each,"c"+k,String(k+1)]);if(k<r.turns.length-1&&P.hnd)seg.push([P.hnd,"h",""])});
@@ -283,6 +282,7 @@ const bar=seg.filter(x=>x[0]>0).map(x=>`<div class="${x[1]}" style="flex:${x[0]}
  <div class="ends"><span>${hh(r.a)}</span><span>${hh(r.b)}</span></div>
  <div class="sum"><div>Vuelo<b>${dur(r.flight)}</b></div><div>Ventana de descanso<b>${hh(r.start)} – ${hh(r.end)}</b></div></div>
  <ol>${rows.join("")}</ol>`;
+ renderMine(r);
 }
 
 let lastR=null;
