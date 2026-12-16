@@ -14,11 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/calculo.png" width="260" alt="Cálculo de turnos de descanso">
-  &nbsp;
-  <img src="docs/sol.png" width="260" alt="Posición del sol durante el vuelo">
-  &nbsp;
-  <img src="docs/instalar.png" width="260" alt="Ventana para instalar la app">
+  <img src="docs/calculo.png" width="300" alt="Cálculo de turnos de descanso">
 </p>
 
 ## Qué hace
@@ -32,11 +28,7 @@ Introduces la hora de despegue y de aterrizaje en Z (UTC) y el número de tripul
 
 ## Mi alarma
 
-<img src="docs/alarma.png" width="360" alt="Mi alarma" align="right">
-
 Eliges qué tripulante eres y cuántos minutos antes quieres despertarte. La app te muestra la hora a la que tienes que poner la alarma, en la hora local de tu teléfono y también en Z.
-
-<br clear="right">
 
 ## Posición del sol durante el vuelo
 
