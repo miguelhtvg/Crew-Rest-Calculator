@@ -30,7 +30,7 @@ Introduces la hora de despegue y de aterrizaje en Z (UTC) y el número de tripul
 
 Eliges qué tripulante eres y cuántos minutos antes quieres despertarte. La app te muestra la hora a la que tienes que poner la alarma, en la hora local del dispositivo y también en Z.
 
-## Posición del sol durante el vuelo
+## Posición del sol
 
 Con el aeropuerto de origen y de destino (código IATA o ICAO), el nivel de crucero y la fecha, la app dibuja la altura del sol a lo largo de la ruta ortodrómica:
 
