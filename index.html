@@ -138,8 +138,14 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .isteps{list-style:none;margin:16px 0 0;padding:0;text-align:left;counter-reset:s}.isteps li{display:flex;gap:12px;align-items:center;grid-template-columns:none;padding:12px 14px;margin-top:8px;font-size:15px;counter-increment:s}
 .isteps li::before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--sun);color:#0a0f1f;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
 .isteps svg{width:20px;height:20px;vertical-align:-4px;stroke:var(--sky);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.offw{margin-left:auto;flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,196,61,.45);background:rgba(255,196,61,.12);color:var(--sun);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.offw svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;margin:0 2px 14px}
+.zclk{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);line-height:1}
+.zclk::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px rgba(255,196,61,.18)}
+.zclk span{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
+.zclk b{font-size:15px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+.zclk i{font-style:normal;color:var(--sun);margin-left:1px}
+.offw{flex:0 0 auto;width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,196,61,.45);background:rgba(255,196,61,.12);color:var(--sun);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:999px}
+.offw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .iwarn{background:rgba(255,196,61,.12);border:1px solid rgba(255,196,61,.45);color:#ffe2a3!important;border-radius:14px;padding:10px 12px;font-weight:600;margin:0 0 12px!important}
 [hidden]{display:none!important}
 .note{font-size:12px;color:var(--mute);margin:12px 2px 0;line-height:1.5}
@@ -150,10 +156,13 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 </head>
 <body>
 <main>
+<div class="topbar">
+ <div class="zclk" role="timer" aria-label="Hora Zulu actual"><span>ZULU</span><b><time id="zt">--:--</time><i>Z</i></b></div>
+ <button type="button" id="offw" class="offw" hidden aria-label="Aviso: sin instalar no funciona sin conexión" title="Sin instalar no funciona sin conexión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></svg></button>
+</div>
 <header>
  <img src="icons/icon-192.png" alt="">
  <h1>Crew Rest Calculator<small>Reparto de descansos en vuelo</small></h1>
- <button type="button" id="offw" class="offw" hidden aria-label="Aviso: sin instalar no funciona sin conexión" title="Sin instalar no funciona sin conexión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></svg></button>
 </header>
 
 <section>
@@ -493,6 +502,14 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;setTimeout(()
 addEventListener("appinstalled",()=>{close();try{localStorage.setItem(IK,Date.now()+3650*864e5);localStorage.setItem(IN,"1")}catch(e){}w.hidden=true});
 try{if(localStorage.getItem(IK))warn()}catch(e){}
 if(!standalone&&mobile)setTimeout(()=>{if(!ev)show(ios?"ios":"manual")},ios?1500:4000);
+}
+</script>
+<script>
+{
+// Reloj Zulu de la cabecera
+const z=document.getElementById("zt");let tm=0;
+const tick=()=>{const d=new Date();z.textContent=String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0");z.dateTime=d.toISOString();clearTimeout(tm);tm=setTimeout(tick,60000-d.getUTCSeconds()*1000-d.getUTCMilliseconds()+50)};
+tick();document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
 }
 </script>
 </body>
