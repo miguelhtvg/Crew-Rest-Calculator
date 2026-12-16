@@ -124,6 +124,11 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .sbarw{margin-left:28px}
 .sbar{margin-top:8px}
 .evs{margin:12px 0 0}.evs li.x{margin-top:2px}.evs .ico{width:16px;text-align:center;color:var(--sun)}
+.inst{text-align:center}.inst img{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 1px var(--line);margin:4px auto 14px;display:block}
+.inst p{color:var(--mute);font-size:15px;margin:0 0 6px}.inst p b{color:var(--ink)}
+.isteps{list-style:none;margin:16px 0 0;padding:0;text-align:left;counter-reset:s}.isteps li{display:flex;gap:12px;align-items:center;grid-template-columns:none;padding:12px 14px;margin-top:8px;font-size:15px;counter-increment:s}
+.isteps li::before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--sun);color:#0a0f1f;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.isteps svg{width:20px;height:20px;vertical-align:-4px;stroke:var(--sky);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
 .note{font-size:12px;color:var(--mute);margin:12px 2px 0;line-height:1.5}
 @media(max-width:380px){.big{font-size:40px}li .t{font-size:21px}}
@@ -191,6 +196,22 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
   </div>
   <div class="dbtn"><button class="btn del" type="button" id="del">Borrar</button><button class="btn" type="button" id="cancel">Cancelar</button><button class="btn pri" type="submit">Guardar</button></div>
  </form>
+</dialog>
+
+<dialog id="inst" class="inst" aria-labelledby="it">
+ <img src="icons/icon-192.png" alt="">
+ <h3 id="it">Instala Crew Rest</h3>
+ <p>Añádela a la pantalla de inicio: se abre como una app y <b>funciona sin conexión</b>, también en vuelo.</p>
+ <ol class="isteps" id="iios" hidden>
+  <li><span>Toca <b>Compartir</b> <svg viewBox="0 0 24 24" aria-label="icono Compartir"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/></svg> en la barra de Safari</span></li>
+  <li><span>Elige <b>Añadir a pantalla de inicio</b></span></li>
+  <li><span>Pulsa <b>Añadir</b></span></li>
+ </ol>
+ <ol class="isteps" id="iand" hidden>
+  <li><span>Abre el menú <b>⋮</b> del navegador</span></li>
+  <li><span>Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b></span></li>
+ </ol>
+ <div class="dbtn"><button class="btn" type="button" id="ilater">Ahora no</button><button class="btn pri" type="button" id="igo" hidden>Instalar</button></div>
 </dialog>
 
 <script>
@@ -431,6 +452,26 @@ $("wake").value=s.wake;
 $("wake").addEventListener("input",e=>{s.wake=num(e.target.value,0);save();renderMine(lastR)});
 render();
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+}
+</script>
+<script>
+{
+// Ventana para instalar la app (no se muestra si ya está instalada o si se cerró hace menos de 30 días)
+const IK="crewrest.install", d=document.getElementById("inst");
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ua=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), mobile=ios||/android|mobi/i.test(ua);
+const dismissed=()=>{try{return Date.now()-(+localStorage.getItem(IK)||0)<30*864e5}catch(e){return false}};
+let ev=null, shown=false;
+const show=mode=>{if(standalone||dismissed()||(shown&&mode!=="prompt"))return;
+ document.getElementById("iios").hidden=mode!=="ios";document.getElementById("iand").hidden=mode!=="manual";document.getElementById("igo").hidden=mode!=="prompt";
+ if(!d.open){try{d.showModal()}catch(_){d.setAttribute("open","")}}shown=true};
+const close=()=>{try{d.close()}catch(_){d.removeAttribute("open")}};
+document.getElementById("ilater").addEventListener("click",()=>{try{localStorage.setItem(IK,Date.now())}catch(e){}close()});
+d.addEventListener("cancel",()=>{try{localStorage.setItem(IK,Date.now())}catch(e){}});
+document.getElementById("igo").addEventListener("click",async()=>{close();if(!ev)return;ev.prompt();try{const r=await ev.userChoice;if(r.outcome!=="accepted")localStorage.setItem(IK,Date.now())}catch(e){}ev=null});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;setTimeout(()=>show("prompt"),1200)});
+addEventListener("appinstalled",()=>{close();try{localStorage.setItem(IK,Date.now()+3650*864e5)}catch(e){}});
+if(!standalone&&mobile)setTimeout(()=>{if(!ev)show(ios?"ios":"manual")},ios?1500:4000);
 }
 </script>
 </body>
