@@ -267,7 +267,7 @@ const hh=t=>{const d=Math.floor(t/1440),x=hm(t%1440+(t<0?1440:0));return d>0?x+`
 const dur=m=>{const h=Math.floor(m/60),r=m%60;return h?h+" h "+String(r).padStart(2,"0")+" min":r+" min"};
 const nm=i=>"Tripulante "+(i+1);
 const blocks=()=>s.n===4?2:3;
-const who=k=>s.n===4?"Tripulantes "+(2*k+1)+" y "+(2*k+2):nm(k);
+const who=k=>s.n===4?["Primer turno","Segundo turno"][k]:nm(k);
 const prof=()=>{if(!(s.active>0&&s.profiles[s.active-1])){const k=s.profiles.findIndex(Boolean);s.active=k+1}return s.profiles[s.active-1]||null};
 
 function calc(){
