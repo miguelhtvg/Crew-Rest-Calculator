@@ -138,6 +138,9 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .isteps{list-style:none;margin:16px 0 0;padding:0;text-align:left;counter-reset:s}.isteps li{display:flex;gap:12px;align-items:center;grid-template-columns:none;padding:12px 14px;margin-top:8px;font-size:15px;counter-increment:s}
 .isteps li::before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--sun);color:#0a0f1f;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
 .isteps svg{width:20px;height:20px;vertical-align:-4px;stroke:var(--sky);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.offw{margin-left:auto;flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,196,61,.45);background:rgba(255,196,61,.12);color:var(--sun);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.offw svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.iwarn{background:rgba(255,196,61,.12);border:1px solid rgba(255,196,61,.45);color:#ffe2a3!important;border-radius:14px;padding:10px 12px;font-weight:600;margin:0 0 12px!important}
 [hidden]{display:none!important}
 .note{font-size:12px;color:var(--mute);margin:12px 2px 0;line-height:1.5}
 @media(max-width:380px){.big{font-size:40px}li .t{font-size:21px}}
@@ -150,6 +153,7 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 <header>
  <img src="icons/icon-192.png" alt="">
  <h1>Crew Rest Calculator<small>Reparto de descansos en vuelo</small></h1>
+ <button type="button" id="offw" class="offw" hidden aria-label="Aviso: sin instalar no funciona sin conexión" title="Sin instalar no funciona sin conexión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></svg></button>
 </header>
 
 <section>
@@ -209,7 +213,8 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 <dialog id="inst" class="inst" aria-labelledby="it">
  <img src="icons/icon-192.png" alt="">
  <h3 id="it">Instala Crew Rest</h3>
- <p>Añádela a la pantalla de inicio: se abre como una app y <b>funciona sin conexión</b>, también en vuelo.</p>
+ <p class="iwarn" id="iwarn" hidden>Si no se instala, la aplicación no podrá utilizarse sin conexión.</p>
+ <p>Añádela a la pantalla de inicio para abrirla como una app. <b>Debe estar instalada para poder usarse sin conexión</b>, también en vuelo.</p>
  <ol class="isteps" id="iios" hidden>
   <li><span>Toca <b>Compartir</b> <svg viewBox="0 0 24 24" aria-label="icono Compartir"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/></svg> en la barra de Safari</span></li>
   <li><span>Elige <b>Añadir a pantalla de inicio</b></span></li>
@@ -470,16 +475,23 @@ const IK="crewrest.install", d=document.getElementById("inst");
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const ua=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), mobile=ios||/android|mobi/i.test(ua);
 const dismissed=()=>{try{return Date.now()-(+localStorage.getItem(IK)||0)<30*864e5}catch(e){return false}};
+const IN="crewrest.installed", w=document.getElementById("offw");
+const installed=()=>{try{return !!localStorage.getItem(IN)}catch(e){return false}};
+const warn=()=>{w.hidden=standalone||installed()};
 let ev=null, shown=false;
-const show=mode=>{if(standalone||dismissed()||(shown&&mode!=="prompt"))return;
+const open=(mode,alert)=>{document.getElementById("iwarn").hidden=!alert;
  document.getElementById("iios").hidden=mode!=="ios";document.getElementById("iand").hidden=mode!=="manual";document.getElementById("igo").hidden=mode!=="prompt";
  if(!d.open){try{d.showModal()}catch(_){d.setAttribute("open","")}}shown=true};
+const show=mode=>{if(standalone||dismissed()||(shown&&mode!=="prompt"))return;open(mode,false)};
+w.addEventListener("click",()=>open(ev?"prompt":ios?"ios":"manual",true));
 const close=()=>{try{d.close()}catch(_){d.removeAttribute("open")}};
-document.getElementById("ilater").addEventListener("click",()=>{try{localStorage.setItem(IK,Date.now())}catch(e){}close()});
-d.addEventListener("cancel",()=>{try{localStorage.setItem(IK,Date.now())}catch(e){}});
-document.getElementById("igo").addEventListener("click",async()=>{close();if(!ev)return;ev.prompt();try{const r=await ev.userChoice;if(r.outcome!=="accepted")localStorage.setItem(IK,Date.now())}catch(e){}ev=null});
+const later=()=>{try{localStorage.setItem(IK,Date.now())}catch(e){}warn()};
+document.getElementById("ilater").addEventListener("click",()=>{later();close()});
+d.addEventListener("cancel",later);
+document.getElementById("igo").addEventListener("click",async()=>{close();if(!ev)return;ev.prompt();try{const r=await ev.userChoice;if(r.outcome!=="accepted")later()}catch(e){}ev=null});
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;setTimeout(()=>show("prompt"),1200)});
-addEventListener("appinstalled",()=>{close();try{localStorage.setItem(IK,Date.now()+3650*864e5)}catch(e){}});
+addEventListener("appinstalled",()=>{close();try{localStorage.setItem(IK,Date.now()+3650*864e5);localStorage.setItem(IN,"1")}catch(e){}w.hidden=true});
+try{if(localStorage.getItem(IK))warn()}catch(e){}
 if(!standalone&&mobile)setTimeout(()=>{if(!ev)show(ios?"ios":"manual")},ios?1500:4000);
 }
 </script>
