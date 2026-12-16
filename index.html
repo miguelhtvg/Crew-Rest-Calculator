@@ -67,7 +67,7 @@ li.x .d{font-weight:500;font-size:13px}
 .err{background:rgba(255,77,126,.15);border:1px solid rgba(255,77,126,.4);color:#ffb3c7;border-radius:14px;padding:14px;font-weight:600}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .btn{font:inherit;font-size:15px;font-weight:600;min-height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
-.profs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.profs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pf{width:100%;font:inherit;min-height:64px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);cursor:pointer;padding:8px 10px;text-align:left;line-height:1.25;transition:background .2s,border-color .2s}
 .pf b{display:block;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pf span{white-space:nowrap;font-size:13px;color:var(--mute)}
@@ -155,7 +155,6 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
  </div>
  <label class="lbl">Perfil</label>
  <div class="profs" id="profs"></div>
- <p class="note">Minutos tras despegue / relevo / antes de aterrizar. Horas de despegue y aterrizaje en Z (UTC). Si el aterrizaje es anterior al despegue, cuenta como día siguiente.</p>
 </section>
 
 <section aria-live="polite" id="out"></section>
@@ -217,10 +216,10 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 
 <script>
 {
-const DEF={fl:370,org:"",dst:"",fdate:"",me:1,wake:15,n:3,tko:"22:00",ldg:"07:30",profiles:[{name:"Perfil 1",aft:30,hnd:15,bef:30},null],active:1};
+const DEF={fl:370,org:"",dst:"",fdate:"",me:1,wake:15,n:3,tko:"22:00",ldg:"07:30",profiles:[{name:"Perfil 1",aft:30,hnd:15,bef:30},null,null],active:1};
 const KEY="crewrest.v2";
 let s={...DEF};
-try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)s={...DEF,...j,profiles:[...(j.profiles||[]),null,null].slice(0,2)};if(s.n!==4)s.n=3}catch(e){}
+try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)s={...DEF,...j,profiles:[...(j.profiles||[]),null,null,null].slice(0,3)};if(s.n!==4)s.n=3}catch(e){}
 const $=id=>document.getElementById(id);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -234,7 +233,7 @@ const who=k=>s.n===4?"Tripulantes "+(2*k+1)+" y "+(2*k+2):nm(k);
 const prof=()=>{if(!(s.active>0&&s.profiles[s.active-1])){const k=s.profiles.findIndex(Boolean);s.active=k+1}return s.profiles[s.active-1]||null};
 
 function calc(){
- const P=prof();if(!P)return{err:"Crea un perfil con «+ Crear perfil» para calcular."};const aft=P.aft,bef=P.bef,hnd=P.hnd;
+ const P=prof();if(!P)return{err:"Crea un perfil con «+ Nuevo» para calcular."};const aft=P.aft,bef=P.bef,hnd=P.hnd;
  const a=toMin(s.tko),b0=toMin(s.ldg);
  if(a==null||b0==null)return{err:"Introduce la hora de despegue y de aterrizaje."};
  let b=b0;if(b<=a)b+=1440;
@@ -297,12 +296,9 @@ function renderMine(r){
  const dk=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();
  const dd=Math.round((dk(at)-dk(n0))/DAY);
  const day=dd===0?"hoy":dd===1?"mañana":dd===-1?"ayer":at.toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"});
- const left=Math.round((at-now)/60000);
- const rel=left>=0?`Suena dentro de ${dur(left)}`:`Ya pasó hace ${dur(-left)}`;
- const mate=s.n===4?` (con el tripulante ${s.me%2?s.me+1:s.me-1})`:"";
  $("peek").textContent=loc+(dd===0?"":dd===1?" (mañana)":"");
  $("alarm").innerHTML=`<div class="al"><div><b class="lt">${loc}</b><span class="cap">${day}, hora del móvil${tz?" ("+esc(tz)+")":""}</span></div><div class="zz">${hm(((az%1440)+1440)%1440)} Z</div></div>
- <p class="note">${rel}. Tu descanso${mate}: ${hh(t.from)} – ${hh(t.to)} Z. Pon la alarma en el reloj del móvil.</p>`;
+ <p class="note">Pon esta hora en la alarma de tu móvil: ya está en la hora de tu teléfono.</p>`;
 }
 setInterval(()=>{if(lastR&&!document.hidden)renderMine(lastR)},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&lastR)renderMine(lastR)});
@@ -416,7 +412,7 @@ const sunRO=new ResizeObserver(()=>drawSun());
 let editing=-1;
 function renderProfs(){
  $("profs").innerHTML=s.profiles.map((p,j)=>{const i=j+1;return p?`<div><button type="button" class="pf" data-i="${i}" aria-pressed="${i===s.active}"><b>${esc(p.name)}</b><span>${p.aft}/${p.hnd}/${p.bef}</span></button><button type="button" class="edit" data-e="${i}">Editar</button></div>`
-  :`<div><button type="button" class="pf add" data-e="${i}">+ Crear perfil</button></div>`}).join("");
+  :`<div><button type="button" class="pf add" data-e="${i}">+ Nuevo</button></div>`}).join("");
 }
 function openEd(i){
  editing=i;const p=s.profiles[i-1]||{name:"",aft:30,hnd:15,bef:30};
