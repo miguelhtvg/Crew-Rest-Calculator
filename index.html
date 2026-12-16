@@ -25,7 +25,7 @@ body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Sego
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 main{max-width:640px;margin:0 auto;padding:20px 16px 28px}
 header{display:flex;align-items:center;gap:14px;padding:6px 2px 20px}
-header img{width:44px;height:44px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.4),0 0 0 1px var(--line)}
+header img{flex:0 0 auto;width:44px;height:44px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.4),0 0 0 1px var(--line)}
 h1{font-size:24px;line-height:1.1;margin:0;letter-spacing:-.025em;font-weight:800}
 h1 small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:4px;letter-spacing:0}
 h2{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 8px}
@@ -138,14 +138,12 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .isteps{list-style:none;margin:16px 0 0;padding:0;text-align:left;counter-reset:s}.isteps li{display:flex;gap:12px;align-items:center;grid-template-columns:none;padding:12px 14px;margin-top:8px;font-size:15px;counter-increment:s}
 .isteps li::before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--sun);color:#0a0f1f;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
 .isteps svg{width:20px;height:20px;vertical-align:-4px;stroke:var(--sky);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;margin:0 2px 14px}
-.zclk{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);line-height:1}
-.zclk::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px rgba(255,196,61,.18)}
-.zclk span{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
-.zclk b{font-size:15px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+.zrow{display:flex;justify-content:center;margin:-4px 0 16px}
+.zclk{display:inline-flex;align-items:baseline;padding:7px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);line-height:1}
+.zclk b{font-size:20px;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .zclk i{font-style:normal;color:var(--sun);margin-left:1px}
-.offw{flex:0 0 auto;width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,196,61,.45);background:rgba(255,196,61,.12);color:var(--sun);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:999px}
-.offw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.offw{margin-left:auto;flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,196,61,.45);background:rgba(255,196,61,.12);color:var(--sun);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:999px}
+.offw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .iwarn{background:rgba(255,196,61,.12);border:1px solid rgba(255,196,61,.45);color:#ffe2a3!important;border-radius:14px;padding:10px 12px;font-weight:600;margin:0 0 12px!important}
 [hidden]{display:none!important}
 .note{font-size:12px;color:var(--mute);margin:12px 2px 0;line-height:1.5}
@@ -156,14 +154,14 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 </head>
 <body>
 <main>
-<div class="topbar">
- <div class="zclk" role="timer" aria-label="Hora Zulu actual"><span>ZULU</span><b><time id="zt">--:--</time><i>Z</i></b></div>
- <button type="button" id="offw" class="offw" hidden aria-label="Aviso: sin instalar no funciona sin conexión" title="Sin instalar no funciona sin conexión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></svg></button>
-</div>
 <header>
  <img src="icons/icon-192.png" alt="">
  <h1>Crew Rest Calculator<small>Reparto de descansos en vuelo</small></h1>
+ <button type="button" id="offw" class="offw" hidden aria-label="Aviso: sin instalar no funciona sin conexión" title="Sin instalar no funciona sin conexión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></svg></button>
 </header>
+<div class="zrow">
+ <div class="zclk" role="timer" aria-label="Hora Zulu actual"><b><time id="zt">--:--</time><i>Z</i></b></div>
+</div>
 
 <section>
  <div class="row">
