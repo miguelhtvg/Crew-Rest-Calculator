@@ -114,9 +114,10 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .lt{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--sun)}
 .zz{font-size:15px;font-weight:700;color:var(--ink);background:rgba(0,0,0,.3);border-radius:10px;padding:5px 9px;white-space:nowrap}
 .mine .note{margin:8px 2px 14px}
-.srow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:4px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 10px;align-items:end;padding-top:4px}
 .srow input{font-size:17px;min-height:46px;padding:8px 10px;border-radius:12px;text-transform:uppercase}
 .srow .fdw{grid-column:1/-1}
+.sarr{display:flex;align-items:center;justify-content:center;height:46px;color:var(--sun)}.sarr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .srow input[type=date]{text-transform:none;font-size:16px;-webkit-appearance:none;appearance:none}
 .route{font-size:13px;color:var(--mute);margin:16px 2px 8px}.route b{color:var(--ink)}
 .chart{margin:0 -6px}
@@ -212,8 +213,8 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
   <summary><span>Posición del sol</span><b id="speek"></b></summary>
   <div class="srow">
    <div><label for="org">Origen</label><input id="org" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MAD"></div>
+   <span class="sarr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h16M14 6l6 6-6 6"/></svg></span>
    <div><label for="dst">Destino</label><input id="dst" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JFK"></div>
-   <div><label for="fl">Crucero (FL)</label><input id="fl" type="number" inputmode="numeric" min="0" max="450" step="10"></div>
    <div class="fdw"><label for="fdate">Fecha del despegue (Z)</label><input id="fdate" type="date"></div>
   </div>
   <div id="sun" aria-live="polite"></div>
@@ -393,7 +394,7 @@ function renderSun(){
  if(!o||!d)return only(`No encuentro ${!o?esc(s.org):esc(s.dst)} en la lista de aeropuertos.`);
  const fd=/^\d{4}-\d{2}-\d{2}$/.test(s.fdate)?s.fdate:new Date().toISOString().slice(0,10);
  const [Y,M,D]=fd.split("-").map(Number),t0=Date.UTC(Y,M-1,D)+r.a*60000,F=r.flight;
- const P=prof()||{aft:20,bef:30},clb=Math.max(10,P.aft),des=Math.max(10,P.bef),fl=Math.max(0,s.fl||0)*100;
+ const P=prof()||{aft:20,bef:30},clb=Math.max(10,P.aft),des=Math.max(10,P.bef),fl=37000;
  const N=Math.min(1440,Math.max(240,Math.round(F))),pts=[];
  for(let i=0;i<=N;i++){const f=i/N,m=f*F,[la,lo]=gc(o,d,f),alt=fl*Math.max(0,Math.min(1,m/clb,(F-m)/des));
   pts.push({f,m,la,lo,e:sunElev(t0+m*60000,la,lo),th:-0.833-dipOf(alt)})}
@@ -411,8 +412,7 @@ function renderSun(){
  <div class="chart"><svg id="sunsvg" role="img" aria-label="Altura del sol durante el vuelo"></svg></div>
  <ol class="evs">${ev.map(x=>`<li class="x"><span class="ico">${x.up?"☀":"☾"}</span><span class="t">${x.up?"Amanecer":"Anochecer"} ${hh(Math.round(x.m))} Z</span><span class="d">${x.p}</span></li>`).join("")}
  <li class="x"><span class="ico">▲</span><span class="t">Sol más alto ${hh(Math.round(r.a+hi.m))} Z</span><span class="d">${hi.e.toFixed(1)}°</span></li></ol>
- <ol class="evs">${blocks}</ol>
- <p class="note">Altura del sol sobre el horizonte vista desde el avión, en ruta ortodrómica a velocidad constante. Amanecer y anochecer incluyen la refracción y la depresión del horizonte a FL${String(s.fl).padStart(3,"0")} (subida y bajada según el perfil).</p>`;
+ <ol class="evs">${blocks}</ol>`;
  drawSun();
 }
 function drawSun(){
@@ -491,7 +491,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 $("org").value=s.org;$("dst").value=s.dst;$("fdate").value=s.fdate||today();
 ["org","dst"].forEach(k=>$(k).addEventListener("input",e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");s[k]=e.target.value;save();renderSun()}));
 $("fdate").addEventListener("input",e=>{s.fdate=e.target.value;save();renderSun()});
-$("fl").value=s.fl;$("fl").addEventListener("input",e=>{s.fl=Math.min(600,num(e.target.value,0));save();renderSun()});
+
 sunRO.observe($("sun"));
 $("sunsec").querySelector("details").addEventListener("toggle",()=>{aptLoad();drawSun()});
 aptLoad();

@@ -32,9 +32,9 @@ Eliges qué tripulante eres y cuántos minutos antes quieres despertarte. La app
 
 ## Posición del sol
 
-Con el aeropuerto de origen y de destino (código IATA o ICAO), el nivel de crucero y la fecha, la app dibuja la altura del sol a lo largo de la ruta ortodrómica:
+Con el aeropuerto de origen y de destino (código IATA o ICAO) y la fecha, la app dibuja la altura del sol a lo largo de la ruta ortodrómica:
 
-- Amaneceres y anocheceres en vuelo, teniendo en cuenta la refracción y la depresión del horizonte según la altitud.
+- Amaneceres y anocheceres en vuelo, teniendo en cuenta la refracción y la depresión del horizonte a FL370.
 - Si cada turno de descanso cae de día o de noche.
 - Cálculo solar con el algoritmo de la NOAA. La lista de aeropuertos (OurAirports, dominio público) va incluida en la app, así que funciona sin conexión.
 
