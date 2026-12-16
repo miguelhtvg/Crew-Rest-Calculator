@@ -124,6 +124,7 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .chart .gl{stroke:rgba(255,255,255,.07);stroke-width:1}
 .chart .hz{stroke:rgba(255,255,255,.55);stroke-width:1;stroke-dasharray:5 4}
 .chart .yl{fill:var(--mute);font-size:10px;text-anchor:end}
+.chart .bl{fill:#0a0f1f;font-size:11px;font-weight:700;text-anchor:middle}.chart .tl{stroke:rgba(255,255,255,.16);stroke-width:1;stroke-dasharray:3 3}
 .chart .xl{fill:var(--mute);font-size:10px;text-anchor:middle}
 .chart .hzt{fill:rgba(255,255,255,.6);font-size:10px}
 .chart .cv{fill:none;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(255,255,255,.35))}
@@ -298,7 +299,7 @@ function render(){
  r.turns.forEach((x,k)=>{seg.push([r.each,"c"+k,String(k+1)]);if(k<r.turns.length-1&&P.hnd)seg.push([P.hnd,"h",""])});
  if(r.spare)seg.push([r.spare,"b",""]);
  seg.push([P.bef,"b",""]);
-const bar=seg.filter(x=>x[0]>0).map(x=>`<div class="${x[1]}" style="flex:${x[0]} 1 0">${x[2]}</div>`).join("");lastBar=bar;
+const bar=seg.filter(x=>x[0]>0).map(x=>`<div class="${x[1]}" style="flex:${x[0]} 1 0">${x[2]}</div>`).join("");lastBar=bar;lastSeg=seg.filter(x=>x[0]>0);
  const rows=[`<li class="x"><span></span><span class="t">${hh(r.a)} Despegue</span><span class="d">+${P.aft} min</span></li>`];
  r.turns.forEach((x,k)=>{
   rows.push(`<li><span class="dot c${k}"></span><span class="who">${esc(who(k))}</span><span class="d">${dur(r.each)}</span><span class="t">${hh(x.from)} – ${hh(x.to)}</span></li>`);
@@ -344,7 +345,7 @@ function renderMine(r){
 setInterval(()=>{if(lastR&&!document.hidden)renderMine(lastR)},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&lastR)renderMine(lastR)});
 
-let lastBar="",APT=null,aptErr=false;
+let lastBar="",lastSeg=[],APT=null,aptErr=false;
 const aptLoad=()=>{if(APT||aptErr)return;fetch("airports.json").then(x=>x.json()).then(d=>{APT=new Map();for(const a of d){APT.set(a[0],a);if(a[1])APT.set(a[1],a)}renderSun()}).catch(()=>{aptErr=true;renderSun()})};
 const RAD=Math.PI/180;
 function sunElev(ms,lat,lon){
@@ -408,7 +409,6 @@ function renderSun(){
  const blocks=r.turns.map((t,k)=>{const n=nightOf(t.from,t.to);return`<li class="x"><span class="dot c${k}"></span><span class="t">${esc(who(k))}</span><span class="d">${n>.99?"☾ De noche":n<.01?"☀ De día":"☾ "+Math.round(n*100)+"% de noche"}</span></li>`}).join("");
  box.innerHTML=`<p class="route"><b>${esc(o[0])}</b> ${esc(o[4])} → <b>${esc(d[0])}</b> ${esc(d[4])}</p>
  <div class="chart"><svg id="sunsvg" role="img" aria-label="Altura del sol durante el vuelo"></svg></div>
- ${sbar}
  <ol class="evs">${ev.map(x=>`<li class="x"><span class="ico">${x.up?"☀":"☾"}</span><span class="t">${x.up?"Amanecer":"Anochecer"} ${hh(Math.round(x.m))} Z</span><span class="d">${x.p}</span></li>`).join("")}
  <li class="x"><span class="ico">▲</span><span class="t">Sol más alto ${hh(Math.round(r.a+hi.m))} Z</span><span class="d">${hi.e.toFixed(1)}°</span></li></ol>
  <ol class="evs">${blocks}</ol>
@@ -418,7 +418,7 @@ function renderSun(){
 function drawSun(){
  const svg=$("sunsvg");if(!svg||!SUN)return;
  const W=svg.clientWidth||svg.parentNode.clientWidth;if(!W)return;
- const H=180,L=34,R=8,T=10,B=22,pw=W-L-R,ph=H-T-B;
+ const L=34,R=8,T=10,ph=150,BY=T+ph+6,BH=24,H=BY+BH+22,pw=W-L-R;
  const {r,pts,ev,F,t0}=SUN;
  let lo=Math.min(-10,...pts.map(p=>p.e)),hiE=Math.max(10,...pts.map(p=>p.e));
  const st=hiE-lo>90?30:hiE-lo>40?15:10;lo=Math.floor(lo/st)*st;hiE=Math.ceil(hiE/st)*st;
@@ -430,14 +430,21 @@ function drawSun(){
  const stops=pts.filter((_,i)=>i%Math.max(1,Math.round(pts.length/80))===0).map(p=>`<stop offset="${p.f.toFixed(3)}" stop-color="${skyCol(p.e)}"/>`).join("");
  let grid="";for(let e=lo;e<=hiE;e+=st){const y=Yv(e).toFixed(1);grid+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="${e===0?"hz":"gl"}"/><text x="${L-6}" y="${(+y+4).toFixed(1)}" class="yl">${e}°</text>`}
  const hstep=F>720?3:F>300?2:1;let xt="";
- for(let m=Math.ceil(r.a/60/hstep)*hstep*60;m<=r.b;m+=hstep*60){const x=X((m-r.a)/F).toFixed(1);xt+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+ph}" class="gl"/><text x="${x}" y="${H-6}" class="xl">${String(Math.floor(m/60)%24).padStart(2,"0")}Z</text>`}
+ for(let m=Math.ceil(r.a/60/hstep)*hstep*60;m<=r.b;m+=hstep*60){const x=X((m-r.a)/F).toFixed(1);xt+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+ph}" class="gl"/><text x="${x}" y="${H-5}" class="xl">${String(Math.floor(m/60)%24).padStart(2,"0")}Z</text>`}
  const evm=ev.map(x=>{const cx=X(x.f).toFixed(1),cy=Yv(x.e).toFixed(1);return`<circle cx="${cx}" cy="${cy}" r="5" class="${x.up?"sr":"ss"}"/>`}).join("");
  const now=Date.now(),nf=(now-t0)/(F*60000);
  let nowm="";
  if(nf>=0&&nf<=1){const i=Math.round(nf*(pts.length-1)),p=pts[i],x=X(p.f).toFixed(1),y=Yv(p.e).toFixed(1);
   nowm=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+ph}" class="nw"/><text x="${x}" y="${T+10}" class="nwt" text-anchor="middle">ahora</text>${p.e>0?`<circle cx="${x}" cy="${y}" r="9" class="glow"/><circle cx="${x}" cy="${y}" r="6" class="sun"/>`:`<circle cx="${x}" cy="${y}" r="6" class="moon"/>`}`}
+ const SF={c0:"rgba(255,196,61,.68)",c1:"rgba(79,224,168,.6)",c2:"rgba(122,167,255,.66)",h:"rgba(255,77,126,.6)",b:"url(#strp)"},BF={c0:"rgba(255,196,61,.09)",c1:"rgba(79,224,168,.08)",c2:"rgba(122,167,255,.09)"};
+ let acc=0,bands="",segs="",marks=new Set();
+ for(const [len,cls,lab] of lastSeg){const x0=X(acc/F),x1=X(Math.min(1,(acc+len)/F)),w=Math.max(0,x1-x0);
+  if(BF[cls]){bands+=`<rect x="${x0.toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${ph}" fill="${BF[cls]}"/>`;marks.add(x0.toFixed(1));marks.add(x1.toFixed(1))}
+  segs+=`<rect x="${x0.toFixed(1)}" y="${BY}" width="${w.toFixed(1)}" height="${BH}" fill="${SF[cls]||"none"}"/>`+(BF[cls]?`<rect x="${x0.toFixed(1)}" y="${BY}" width="${w.toFixed(1)}" height="1" fill="rgba(255,255,255,.28)"/>`+(lab&&w>14?`<text x="${((x0+x1)/2).toFixed(1)}" y="${BY+BH/2+4}" class="bl">${lab}</text>`:""):"");acc+=len}
+ for(const x of marks)bands+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${BY}" class="tl"/>`;
+ const sbarSvg=`<clipPath id="barc"><rect x="${L}" y="${BY}" width="${pw}" height="${BH}" rx="8"/></clipPath><g clip-path="url(#barc)"><rect x="${L}" y="${BY}" width="${pw}" height="${BH}" fill="rgba(0,0,0,.3)"/>${segs}</g><rect x="${L+.5}" y="${BY+.5}" width="${pw-1}" height="${BH-1}" rx="7.5" fill="none" stroke="rgba(255,255,255,.24)"/>`;
  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
- svg.innerHTML=`<defs><linearGradient id="skyg">${stops}</linearGradient>
+ svg.innerHTML=`<defs><pattern id="strp" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="rgba(255,255,255,.025)"/><rect width="4" height="8" fill="rgba(255,255,255,.07)"/></pattern><linearGradient id="skyg">${stops}</linearGradient>
  <linearGradient id="dayf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc43d" stop-opacity=".55"/><stop offset="1" stop-color="#ffc43d" stop-opacity=".05"/></linearGradient>
  <clipPath id="above"><rect x="${L}" y="${T}" width="${pw}" height="${Math.max(0,y0-T)}"/></clipPath>
  <clipPath id="below"><rect x="${L}" y="${y0}" width="${pw}" height="${Math.max(0,T+ph-y0)}"/></clipPath></defs>
@@ -446,8 +453,8 @@ function drawSun(){
  <path d="${d}L${X(1)} ${y0}L${X(0)} ${y0}Z" fill="url(#dayf)" clip-path="url(#above)"/>
  <path d="${d}L${X(1)} ${y0}L${X(0)} ${y0}Z" fill="rgba(5,8,20,.45)" clip-path="url(#below)"/>
  <path d="${d}" class="cv"/>
- <rect x="${L}" y="${T+ph-6}" width="${pw}" height="6" rx="3" fill="url(#skyg)"/>
- ${evm}${nowm}
+ ${bands}${evm}${nowm}
+ ${sbarSvg}
  <text x="${W-R-4}" y="${(y0-5).toFixed(1)}" class="hzt" text-anchor="end">horizonte</text>`;
 }
 const sunRO=new ResizeObserver(()=>drawSun());
