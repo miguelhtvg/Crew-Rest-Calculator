@@ -24,10 +24,12 @@ body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Sego
  background:radial-gradient(120% 60% at 50% -10%,#1c2d63 0%,rgba(28,45,99,0) 60%),radial-gradient(80% 40% at 100% 0%,rgba(255,196,61,.10),rgba(0,0,0,0) 60%),var(--bg) no-repeat;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 main{max-width:640px;margin:0 auto;padding:20px 16px 28px}
-header{display:flex;align-items:center;gap:14px;padding:6px 2px 20px}
+header{display:flex;align-items:center;gap:14px;padding:6px 2px 18px}
+header>div,header h1{min-width:0}
+h1{white-space:nowrap}
 header img{flex:0 0 auto;width:44px;height:44px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.4),0 0 0 1px var(--line)}
-h1{font-size:24px;line-height:1.1;margin:0;letter-spacing:-.025em;font-weight:800}
-h1 small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:4px;letter-spacing:0}
+h1{font-size:clamp(17px,5.6vw,24px);line-height:1.1;margin:0;letter-spacing:-.025em;font-weight:800}
+h1 small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,3.7vw,14px);font-weight:500;color:var(--mute);margin-top:4px;letter-spacing:0}
 h2{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 8px}
 section{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:14px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -138,14 +140,9 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .isteps{list-style:none;margin:16px 0 0;padding:0;text-align:left;counter-reset:s}.isteps li{display:flex;gap:12px;align-items:center;grid-template-columns:none;padding:12px 14px;margin-top:8px;font-size:15px;counter-increment:s}
 .isteps li::before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--sun);color:#0a0f1f;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
 .isteps svg{width:20px;height:20px;vertical-align:-4px;stroke:var(--sky);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hcard{background:var(--panel);border:1px solid var(--line);border-radius:24px;margin-bottom:14px;overflow:hidden;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-.hcard header{padding:16px 14px 18px;gap:12px}
-.hcard h1{font-size:21px}
-@media(max-width:360px){.hcard h1{font-size:18px}.hcard h1 small{font-size:12px}.hcard header img{width:40px;height:40px}}
-.hcard{margin-bottom:0!important}
-.ztab{position:relative;width:160px;height:40px;margin:-1px auto 16px;display:flex;align-items:center;justify-content:center}
+.ztab{position:relative;z-index:1;width:160px;height:40px;margin:0 auto;display:flex;align-items:center;justify-content:center}
 .ztab svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ztab .zf{fill:#1b2443}.ztab .zs{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1;vector-effect:non-scaling-stroke}
+.ztab .zf{fill:var(--panel)}.ztab .zs{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1;vector-effect:non-scaling-stroke}
 .zclk{position:relative;display:inline-flex;align-items:center;gap:9px;line-height:1}
 .zclk b{font-size:20px;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .zclk i{font-style:normal;color:var(--sun);margin-left:1px}
@@ -155,6 +152,9 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .offw{margin-left:auto;flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,196,61,.45);background:rgba(255,196,61,.12);color:var(--sun);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:999px}
 .offw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .iwarn{background:rgba(255,196,61,.12);border:1px solid rgba(255,196,61,.45);color:#ffe2a3!important;border-radius:14px;padding:10px 12px;font-weight:600;margin:0 0 12px!important}
+@media(max-width:380px){header{gap:10px}header img{width:38px;height:38px;border-radius:10px}.offw{width:36px;height:36px}}
+.ztab+section{position:relative;border-color:transparent}
+.ztab+section::before{content:"";position:absolute;inset:-1px;border:1px solid var(--line);border-radius:inherit;pointer-events:none;-webkit-mask:linear-gradient(to right,#000 calc(50% - 80px),transparent 0 calc(50% + 80px),#000 0) top/100% 2px no-repeat,linear-gradient(#000,#000) 0 2px/100% calc(100% - 2px) no-repeat;mask:linear-gradient(to right,#000 calc(50% - 80px),transparent 0 calc(50% + 80px),#000 0) top/100% 2px no-repeat,linear-gradient(#000,#000) 0 2px/100% calc(100% - 2px) no-repeat}
 [hidden]{display:none!important}
 .note{font-size:12px;color:var(--mute);margin:12px 2px 0;line-height:1.5}
 @media(max-width:380px){.big{font-size:40px}li .t{font-size:21px}}
@@ -164,14 +164,12 @@ dialog h3{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 </head>
 <body>
 <main>
-<div class="hcard">
 <header>
  <img src="icons/icon-192.png" alt="">
  <h1>Crew Rest Calculator<small>Reparto de descansos en vuelo</small></h1>
  <button type="button" id="offw" class="offw" hidden aria-label="Aviso: sin instalar no funciona sin conexión" title="Sin instalar no funciona sin conexión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></svg></button>
 </header>
-</div>
-<div class="ztab"><svg viewBox="0 0 160 40" preserveAspectRatio="none" aria-hidden="true"><path class="zf" d="M0 -1H160L144 39.5H16Z"/><path class="zs" d="M0 0.5L16 39.5H144L160 0.5"/></svg>
+<div class="ztab"><svg viewBox="0 0 160 40" preserveAspectRatio="none" aria-hidden="true"><path class="zf" d="M16 0.5H144L160 40H0Z"/><path class="zs" d="M0 40.5L16 0.5H144L160 40.5"/></svg>
  <div class="zclk" role="timer" aria-label="Hora Zulu actual"><span class="live" aria-hidden="true"></span><b><time id="zt">--:--</time><i>Z</i></b></div>
 </div>
 
